@@ -1,0 +1,65 @@
+<!-- MENU -->
+<app-menu [menu]="menu"></app-menu>
+<!-- MENU -->
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12 nopadding">
+            <div class="header" style="background-image: url('./assets/img/sub_header_home.jpg');">
+                <div class="row justify-content-center search">
+                    <div class="col-8 align-self-center">
+                        <h6>Busca y escanea tu menú favorito</h6>
+                        <input class="custom-input" type="text" placeholder="Busca tu menú o restaurante">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center steps ">
+                <h2 class="main_title">Muy simple y rápido</h2>
+                <div class="card" style="width: 18rem;">
+                    <img src="./assets/img/phone.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <span>1</span>
+                        <h5 class="card-title">Escanea el código</h5>
+                        <p class="card-text">Find all restaurants available in your zone.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="./assets/img/menu.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <span>2</span>
+                        <h5 class="card-title">Revisa el menú</h5>
+                        <p class="card-text">We have more than 1000s of menus online.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem;">
+                    <img src="./assets/img/comment.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <span>3</span>
+                        <h5 class="card-title">¡Y listo!</h5>
+                        <p class="card-text">It's quick, easy and totally secure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center restaurants">
+
+                <h2 class="main_title">¡Escoge de nuestros restaurantes!</h2>
+                <div class="card" style="width: 25rem;" *ngFor="let item of restaurants;" (click)="goMenu(item)">
+                    <img src="{{item.Logo}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">{{item.NombreComercio}}</h5>
+                        <p class="card-text">{{item.Direcion}}</p>
+                        <p class="card-text tel">{{item.TelefonoFijo}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL DE PERFIL DE USUARIO -->
+<app-login-register></app-login-register>
+
+<ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px' }"></ngx-loading>

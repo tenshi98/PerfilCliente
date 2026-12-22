@@ -1,0 +1,559 @@
+<!-- MENU -->
+<nav class="navbar navbar-expand-lg nav-Color" (click)="hiddeToggleChat()">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img class="logo" src="./assets/img/lengua.png" alt="">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" (click)="openModal(modalRestaurant, true)" style="cursor: pointer;">Información
+                        del
+                        restaurante</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Secciones
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <li *ngFor="let icon of icons;">
+                            <a data-toggle="collapse" data-target=".navbar-collapse" class="dropdown-item"
+                                data-bs-toggle="collapse" (click)="goSection(icon.id, 1)" class="dropdown-item">
+                                {{icon.name }}
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuFiltros" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Filtros
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuFiltros"
+                        [ngClass]="{'show': showDropdownMenu}">
+                        <li style="border-top: 1px solid #cacaca; border-bottom: 1px solid #cacaca; padding: 10px 0;">
+                            <div [ngClass]="{'selectedFilter': isFilterLike}" class="mpFilter">
+                                <a class="dropdown-item" (click)="saveFilters(1,1); $event.stopPropagation()"
+                                    style="color: inherit; text-decoration: none;">Favoritos</a>
+                            </div>
+
+                            <div [ngClass]="{'selectedFilter': isFilterQualities}" class="mpFilter">
+                                <a class="dropdown-item" (click)="saveFilters(1,2); $event.stopPropagation()"
+                                    style="color: inherit; text-decoration: none;">Mis cualidades
+                                    funcionales</a>
+                            </div>
+
+                            <div class="mpFilter">
+                                <label for="" class="dropdown-item">Busqueda por nombre</label>
+                                <input type="text" class="form-control" style="margin: 0 15px;width: 92%;"
+                                    [(ngModel)]="searchName" (input)="onInputChange($event)">
+                            </div>
+
+                            <div class="mpFilter">
+                                <label for="" class="dropdown-item">Busqueda por precio</label>
+
+                                <div style="padding: 0 15px">
+                                    <div class="input-group">
+                                        <span class="input-group-text" style="width: 27%;">Entre</span>
+                                        <input style="width: 73%;" type="number" class="form-control"
+                                            (change)="setPriceFilter($event.target, 1); $event.stopPropagation()"
+                                            value="{{precioMinimo}}" min="{{precioMinimo}}" max="{{precioMaximo}}" />
+                                        <span class="input-group-text">Y</span>
+                                        <input type="number" class="form-control"
+                                            (change)="setPriceFilter($event.target, 2); $event.stopPropagation()"
+                                            value="{{precioMaximo}}" min="{{precioMinimo}}" max="{{precioMaximo}}" />
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="mpFilter" [ngClass]="{'disabled': otherFilter.length == 0}">
+                                <label for="" class="dropdown-item"
+                                    (click)="openModalMoreFilter(modalMasFiltros, $event);">Más
+                                    filtros</label>
+
+                            </div>
+                            <button type="button" class="btn btn-primary btn-block" style="margin: 15px; width: 90%;"
+                                (click)="appyFilters()" data-toggle="collapse" data-target=".navbar-collapse">Aplicar
+                                filtros</button>
+
+                            <div style="padding: 0 15px">
+
+                                <button *ngIf="isFilterLike" (click)="saveFilters(2,1); $event.stopPropagation()"
+                                    class="btn btn-success" style="margin: 5px;"><i class="fa fa-close"></i>
+                                    Favoritos</button>
+                                <button *ngIf="isFilterText" (click)="saveFilters(2,0); $event.stopPropagation()"
+                                    class="btn btn-success" style="margin: 5px;"><i class="fa fa-close"></i> {{
+                                    searchName }}</button>
+                                <button *ngIf="isFilterPrice" (click)="saveFilters(2,3); $event.stopPropagation()"
+                                    class="btn btn-success" style="margin: 5px;"><i class="fa fa-close"></i> {{
+                                    minPriceDish | currency:'USD' }}
+                                    - {{ maxPriceDish | currency:'USD' }}</button>
+                                <button *ngIf="isFilterQualities" (click)="saveFilters(2,2); $event.stopPropagation()"
+                                    class="btn btn-success" style="margin: 5px;"><i class="fa fa-close"></i> Mis
+                                    cualidades funcionales</button>
+                                <button *ngIf="isFilterMore" (click)="saveFilters(2,4); $event.stopPropagation()"
+                                    class="btn btn-success" style="margin: 5px;"><i class="fa fa-close"></i> Más
+                                    Filtros</button>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" (click)="openModal(modalProfile)" style="cursor: pointer;">Mi Perfil</a>
+                </li>
+
+                <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                    <a class="nav-link" (click)="openModal(modalProfile, true)" style="cursor: pointer;"> Perfil
+                        invitado</a>
+                </li>
+
+
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- MENU -->
+
+<div class="container-fluid" (click)="hiddeToggleChat()">
+    <div class="row justify-content-center">
+        <div class="col-8 restaurant">
+            <img src="{{ restaurant.Logo }}" (click)="openModal(modalRestaurant)">
+            <p class="mainTitle">{{ restaurant.NombreComercio }}</p>
+        </div>
+        <div class="col-12">
+            <div class="alert alert-secondary" role="alert">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item" [routerLink]="['/']">Home</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ restaurant.NombreComercio }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- CHANGE MENU -->
+    <div class="row" style="padding: 0 10px; margin-bottom: 10px;" *ngIf="menu.length > 1">
+        <button type="button" class="btn btn-primary" (click)="collapse.toggle()" [attr.aria-expanded]="!isCollapsed"
+            aria-controls="collapseExample">
+            Cartas disponibles
+        </button>
+
+        <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" style="background: white;">
+            <ul>
+                <li *ngFor="let item of menu;">
+                    <input type="checkbox" (click)="setMenu(item.idCarta,1)" [checked]="item.check">
+                    {{ item.nombre }}
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- END CHANGE MENU -->
+    <div class="row" id="menu">
+        <div class="col-12 menuTitle">
+            <h5>{{ itemMenu.nombre }}</h5>
+        </div>
+        <div class="col-12 dIcons" style="    border-bottom: 1px solid #000;
+        border-top: 1px solid #000; background-color: white; height: 70px; z-index: 100;" id="iconContainer"
+            [class.fixedIcons]="isfixed">
+            <drag-scroll id="main">
+                <div drag-scroll-item *ngFor="let icon of icons;"
+                    style="text-align: center; padding: 10px; margin-right: 15px;" (click)="goSection(icon.id, 2)">
+                    <img id="{{icon.id}}"
+                        src='{{!icon.activated ?  "./assets/img/Iconos/" + icon.icon + ".png" : "./assets/img/Iconos/Activados/" + icon.icon + ".png"}} ' />
+                    <p>{{icon.name}}</p>
+                </div>
+            </drag-scroll>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="alert alert-danger" role="alert" *ngIf="sections.length == 0">
+            No existen cartas para mostrar!
+        </div>
+        <button *ngIf="isFilter" class="btnClean btn btn-success" (click)="cleanFilter()">Limpiar filtros</button>
+        <main *ngFor="let item of sections; let indexSection = index;">
+
+            <div style="height: 70px; width: 100%;"></div>
+            <div *ngFor="let section of item.Secciones; let indexSections = index;" id="sec-{{section.Pos}}">
+                <div class="col-12 section"
+                    [ngStyle]="{'background-color': section.TipoSeccion == 1 ? '#c51c23': '#831217' }">
+                    <h5>{{section.NombreSeccion}}</h5>
+                </div>
+                <div class="col-12 dishes">
+                    <div *ngIf="section.TipoItem == 3">
+                        <img src="{{section.IconOn}}" alt="">
+                    </div>
+                    <ng-container *ngFor="let dish of section.Platos; let indexPlato = index">
+                        <div class="product" *ngIf="dish.Estado !== 1"
+                            [ngClass]="{'boxMessage': dish.ControlaInventario === 3}" id="dish-{{dish.IdPlato}}">
+                            <div class="dishDetail" *ngIf="dish.ControlaInventario !== 3">
+                                <div class="container-img" (click)="dish.Estado !== 2 && detailDish(dish.IdPlato)">
+                                    <div class="img" [ngStyle]="getBackgroundStyle(dish.Foto)">
+                                        <div *ngIf="dish.Estado == 2" class="overlay">Fuera de stock</div>
+                                    </div>
+                                </div>
+
+                                <div class="product-detail">
+                                    <div class="details" (click)="dish.Estado !== 2 && detailDish(dish.IdPlato)">
+                                        <p class="product-title" [ngClass]="{'notAvailable': dish.Estado == 2}">
+                                            {{dish.Nombre}}</p>
+                                        <p class="product-desc" [ngClass]="{'notAvailable': dish.Estado == 2}">
+                                            {{ (dish.Descripcion.length > 6) ? (dish.Descripcion | slice:0:30) + '...' :
+                                            (dish.Descripcion) }}
+                                        </p>
+                                        <p class="product-price" [ngClass]="{'notAvailable': dish.Estado == 2}">
+                                            {{dish.Precio | currency:'USD'}}</p>
+                                    </div>
+
+                                    <div class="actions">
+                                        <img *ngIf="!dish.Liked" src="./assets/img/heart.png"
+                                            (click)="dish.Estado !== 2 && setLike(indexSection, indexSections, indexPlato)">
+                                        <img *ngIf="dish.Liked" src="./assets/img/heartLiked.png"
+                                            (click)="dish.Estado !== 2 && setLike(indexSection, indexSections, indexPlato)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="cart">
+                            <button class="form-control btn" (click)="addToCart(dish)">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </button>
+                        </div> -->
+                            <div class="dishMessageDetail" *ngIf="dish.ControlaInventario === 3">
+                                <div class="container-img">
+                                    <div class="img"
+                                        [ngStyle]="{'background': 'url(' + getUrlImage(dish.Foto) + ') 43% 26% / 164px 149px no-repeat' }">
+                                    </div>
+                                </div>
+                                <div class="product-detailMessage">
+                                    <div class="details">
+                                        <p class="product-title">{{dish.Nombre}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+</div>
+
+<!-- scroll-to-top.component.html -->
+<!-- scroll-to-top.component.html -->
+<button *ngIf="isShowTop" class="btn btn-primary scroll-to-top-btn-menu" (click)="scrollToTop()" type="button"
+    data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+    aria-expanded="false" aria-label="Toggle navigation">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-menu-down"
+        viewBox="0 0 16 16">
+        <path
+            d="M7.646.146a.5.5 0 0 1 .708 0L10.207 2H14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h3.793zM1 7v3h14V7zm14-1V4a1 1 0 0 0-1-1h-3.793a1 1 0 0 1-.707-.293L8 1.207l-1.5 1.5A1 1 0 0 1 5.793 3H2a1 1 0 0 0-1 1v2zm0 5H1v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM2 4.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 0 1h-8a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5" />
+    </svg>
+</button>
+<button *ngIf="isShowTop" class="btn btn-primary scroll-to-top-btn" (click)="scrollToTop()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-circle"
+        viewBox="0 0 16 16">
+        <path fill-rule="evenodd"
+            d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-7.5 3.5a.5.5 0 0 1-1 0V5.707L5.354 7.854a.5.5 0 1 1-.708-.708l3-3a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707z" />
+    </svg>
+</button>
+
+<button class="btn btn-primary scroll-to-top-btn-chat" (click)="toggleChat()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chat-square-dots"
+        viewBox="0 0 16 16">
+        <path
+            d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+        <path d="M5 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
+    </svg>
+</button>
+
+
+<ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px' }"></ngx-loading>
+
+<!-- MODAL RESTAURANTE -->
+<ng-template #modalRestaurant let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">{{restaurant.NombreComercio}}</h5>
+    </div>
+    <div class="modal-body" style="text-align: center;">
+        <img src="{{restaurant.Logo}}" alt="" style="width: 300px;max-width: 300px;">
+        <p><span style="font-weight: bold;">Marca Comercial</span>: {{restaurant.MarcaComercial}}</p>
+        <p><span style="font-weight: bold;">Dirección</span>: {{restaurant.Direcion}}</p>
+        <p><span style="font-weight: bold;">Correo</span>: {{restaurant.Correo}}</p>
+        <p><span style="font-weight: bold;">Rut</span>: {{restaurant.NumeroVAT}}</p>
+        <div class="row">
+            <p><span style="font-weight: bold;">Oferta Comercial</span></p>
+            <div class="col-md-12">
+
+
+                <span *ngFor="let item of restaurant.Oferta" class="badge badge-info"
+                    style="margin: 3px;">{{item.elementName}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="modal.close('')">Ok</button>
+    </div>
+</ng-template>
+
+<!-- MODAL PERFIL -->
+<ng-template #modalProfile let-modal>
+    <div class="modal-header">
+        <h5 *ngIf="!isInvitatedUser" class="modal-title" id="exampleModalLongTitle">¡Hola, {{ userInformation.name }}!
+        </h5>
+        <h5 *ngIf="isInvitatedUser" class="modal-title" id="exampleModalLongTitle">¡Hola, estás en modo invitado!</h5>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <select name="" id="" class="form-control" blur="true" style="display: none;">
+            </select>
+            <div class="form-group">
+                <label for="exampleInputEmail1">Idioma</label>
+                <select name="" id="" class="form-control" [(ngModel)]="idiomaUser">
+                    <option *ngFor="let item of idiomas" value="{{item.value}}">
+                        {{item.name}}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="exampleInputEmail1">Tipo de moneda</label>
+                <select name="" id="" class="form-control" [(ngModel)]="monedaUser">
+                    <option *ngFor="let item of moneda" value="{{item.value}}">
+                        {{item.name}}</option>
+                </select>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+                <button type="button" class="btn btn-primary" (click)="saveGeneralConfiguration()"
+                    style="font-size: 12px;">Guardar cambios</button>
+                <button class="btn btn-success" (click)="openBackDropCustomClass(modalMyQuality)"
+                    style="font-size: 12px;">Mis Cualidades
+                    Funcionales</button>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close('')">Cerrar</button>
+        <button *ngIf="!isInvitatedUser" class="btn btn-danger" (click)="deleteProfile()">Cerrar mi sesión.</button>
+    </div>
+</ng-template>
+
+
+<!-- MODAL MIS CUALIDADES  -->
+<ng-template #modalMyQuality let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Filtro por mis cualidades funcionales</h5>
+        <button type="button btn-danger" data-dismiss="modal" aria-label="Close" (click)="dismissModal(modalMyQuality)">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body" style="text-align: center;">
+        <div class="form-group">
+            <label for="exampleInputEmail1">Cualidad funcional</label>
+            <select name="" id="" class="form-control" (change)="changeCualidad($event.target)">
+                <option *ngFor="let item of cualidades" value="{{item.IdTipoUnidadMedida}}-{{item.Nombre}}-{{item.Id}}">
+                    {{ item.Nombre }}
+                </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Seleccione una unidad de medida</label>
+            <select name="" id="" class="form-control" (change)="changeUnidad($event.target)">
+                <option *ngFor="let item of filterUnidades; let index = index"
+                    value="{{item.UnidadDeMedida}}*{{item.Id}}*{{item.Maximo}}*{{item.Minimo}}" [selected]="index == 0">
+                    {{ item.UnidadDeMedida }}
+                </option>
+            </select>
+        </div>
+        <div class="form-group" *ngIf="showTextValue">
+            <label for="exampleInputEmail1">Valor de la unidad</label>
+            <input type="text" class="form-control" placeholder="Valor de la unidad">
+        </div>
+
+
+        <div class="form-group" *ngIf="showRangeValue">
+
+
+            <label for="exampleInputEmail1">Rango</label>
+            <div class="input-group">
+                <span class="input-group-text">Entre</span>
+                <input type="text" class="form-control" (change)="setValueRange($event.target, 1)" value="{{minValue}}"
+                    readonly disabled />
+                <span class="input-group-text">Y</span>
+                <input type="text" class="form-control" (change)="setValueRange($event.target, 2)" value="{{maxValue}}"
+                    readonly disabled />
+            </div>
+            <div style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between;">
+
+                <input value="{{minValue}}" style="width: 30%;" class="form-control"
+                    (change)="setValueCua($event.target, 1)">
+                <input value="{{maxValue}}" style="width: 30%;" class="form-control"
+                    (change)="setValueCua($event.target, 2)">
+            </div>
+
+        </div>
+
+        <button type="button" class="btn btn-primary" (click)="setPersonalQualitys()">Agregar</button>
+        <div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Tipo Unidad</th>
+                        <th scope="col">Unidad</th>
+                        <th scope="col">Valor</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of listLikedQualities">
+                        <th scope="row">{{item.TipoUnidad}}</th>
+                        <td>{{item.Unidad | replaceNo}}</td>
+                        <td *ngIf="item.logic">{{item.Unidad}}</td>
+                        <td *ngIf="!item.logic">{{item.min}}-{{item.max}}</td>
+                        <td><button class="btn btn-danger" (click)="deleteMyQuality(item)"><i
+                                    class="fa fa-trash"></i></button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-primary" data-dismiss="modal" aria-label="Close" (click)="dismissModal(modalMyQuality)">
+            <span aria-hidden="true">Guardar Cambios</span>
+        </button>
+    </div>
+</ng-template>
+
+
+<!-- MODAL CARTAS -->
+<ng-template #modalCartas let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">¿Qué cartas te gustaría ver?</h5>
+    </div>
+    <div class="modal-body">
+        <ul>
+            <li *ngFor="let item of menu;">
+                <input type="checkbox" (click)="setMenu(item.idCarta)" checked>
+                {{ item.nombre }}
+            </li>
+        </ul>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="checkedMenus($event)">Ok</button>
+    </div>
+</ng-template>
+
+<!-- MODAL MAS FILTROS -->
+<ng-template #modalMasFiltros let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Más filtros</h5>
+    </div>
+    <div class="modal-body">
+        <div>
+            <label for="nombre-select">Cualidad Funcional:</label>
+            <select id="nombre-select" [(ngModel)]="selectedNombre"
+                (change)="onNombreChange(); $event.stopPropagation()" class="form-control">
+                <option *ngFor="let group of otherFilter" [value]="group.Nombre">{{ group.Nombre }}</option>
+            </select>
+        </div>
+
+        <div *ngIf="descs.length > 0 && showSelectedDesc">
+            <label for="desc-select">Unidad:</label>
+            <select id="desc-select" [(ngModel)]="selectedDesc" (change)="onDescChange()" class="form-control">
+                <option *ngFor="let desc of descs" [value]="desc.Desc">{{ desc.Desc }}</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="desc-select">Valores:</label>
+            <select id="desc-select" [(ngModel)]="selectedValue" class="form-control">
+                <option *ngFor="let valor of valores">{{ valor }}</option>
+            </select>
+        </div>
+        <br>
+        <button class="btn btn-primary" (click)="addMoreFilter(); $event.stopPropagation()">Agregar filtro</button>
+
+        <div class="row">
+            <table class="table">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">Cualidad</th>
+                        <th scope="col">Unidad</th>
+                        <th scope="col">Valor</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of moreFilter; let index = index">
+                        <td>{{ item.cualidad }}</td>
+                        <td>{{ item.unidad }}</td>
+                        <td>{{ item.valor }}</td>
+                        <td><button class="btn btn-danger"
+                                (click)="deleteMoreFilter(index); $event.stopPropagation()"><i
+                                    class="fa fa-trash"></i></button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="toggleDropdownMenu()">Aceptar</button>
+    </div>
+</ng-template>
+
+
+<app-login-register></app-login-register>
+
+<!-- CHAT -->
+<div class="chat-container" [class.open]="isOpenChat" (click)="onOverlayClick($event)">
+    <div class="chat-header" (click)="toggleChat()">
+        <button class="toggle-button">Asistente BravumBot</button>
+    </div>
+    <div class="chat-messages" #chatContainer>
+        <div class="message" *ngFor="let msg of conversation; let i = index"
+            [ngClass]="{ 'server': msg.sender === 'server', 'user': msg.sender === 'user' }">
+            <span class="content">{{ msg.message }}</span>
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" [(ngModel)]="messagechat" placeholder="Escribe tu mensaje..."
+            (keydown.enter)="sendMessage()">
+        <button (click)="sendMessage()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send-fill"
+                viewBox="0 0 16 16">
+                <path
+                    d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471z" />
+            </svg>
+        </button>
+
+        <input type="file" id="fileInput" (change)="onFileSelected($event)" hidden />
+        <button (click)="onFileInputClick()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-card-image"
+                viewBox="0 0 16 16">
+                <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                <path
+                    d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54L1 12.5v-9a.5.5 0 0 1 .5-.5z" />
+            </svg>
+        </button>
+
+    </div>
+</div>

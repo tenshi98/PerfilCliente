@@ -1,0 +1,97 @@
+.chat-container {
+  position: fixed;
+  bottom: 0px;
+  right: 20px;
+  width: 350px;
+  height: 500px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 20px 20px 0  0; 
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  transform: translateY(100%);
+  font-size: 18px;
+}
+
+.chat-container .header {
+  background: #f23064;
+  border-radius: 20px 20px 0 0;
+  color: white;
+  text-align: center;
+}
+
+.chat-container .header h3 {
+  padding: 5px;
+}
+
+.chat-container .chat {
+  height: 81%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.chat-container .chat .message {
+  margin: 5px;
+  background: #1679AB;
+  color: white;
+  border-radius: 5px;
+  width: 75%;
+}
+
+.chat-container .chat .waiting{
+  width: 13%!important;
+}
+
+.chat-container .chat .main{
+  margin-left: 23%;
+}
+
+.chat-container .chat .message p {
+  padding: 10px;
+}
+
+.chat-container.open {
+  transform: translateY(0);
+  bottom: 60px;
+}
+
+
+
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+textarea:focus, input:focus, input[type]:focus {
+
+  border-color: #f23064;
+
+  box-shadow: 0 1px 1px rgba(229, 103, 23, 0.075)inset, 0 0 8px #f23064;
+
+  outline: 0 none;
+
+}
+
+.texto-animado {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+  animation: escribir 2s steps(40, end) forwards;
+}
+
+@keyframes escribir {
+  from { width: 0; }
+  to { width: calc(100% + 2px); }
+}
+
+.puntos {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}

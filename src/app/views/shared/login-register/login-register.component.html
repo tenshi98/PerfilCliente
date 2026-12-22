@@ -1,0 +1,209 @@
+<!-- MODAL DE PERFIL DE USUARIO -->
+<ng-template #miModal let-modal>
+    <div class="modal-header" style="background-color: #f23064; color: white; text-align: center;">
+        <h4 class="modal-title">¿Te gustaría guardar tus configuraciones o ya tienes cuenta con bravum?</h4>
+    </div>
+    <div class="modal-body" style="text-align: center;">
+        <div id="logIn" *ngIf="logIn && !recoverPwd">
+            <h3>Iniciar sesión</h3>
+            <form [formGroup]="myFormLogin" novalidate>
+                <div class="input-group mb-3">
+                    <input type="email" formControlName="Email" class="form-control" placeholder="Ingresa tu correo">
+
+                </div>
+                <!-- VALIDACIONES CORREO -->
+                <div class="mb-3" *ngIf="myFormLogin.get('Email').errors && myFormLogin.get('Email').dirty">
+                    <span class="spanAlert" *ngIf="myFormLogin.get('Email').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormLogin.get('Email').hasError('invalidEmail')">
+                        *Formato incorrecto
+                    </span>
+                </div>
+                <!-- VALIDACIONES CORREO -->
+
+                <div class="input-group mb-3">
+                    <input type="password" class="form-control" placeholder="Ingresa tu contraseña"
+                        formControlName="Password">
+                </div>
+                <!-- VALIDACIONES CONTRASEÑA -->
+                <div class="mb-3" *ngIf="myFormLogin.get('Password').errors && myFormLogin.get('Password').dirty">
+                    <span class="spanAlert" *ngIf="myFormLogin.get('Password').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormLogin.get('Password').errors">
+                        *Mínimo 5 caracteres y máximo 20 caracteres
+                    </span>
+                </div>
+                <!-- VALIDACIONES CONTRASEÑA -->
+                <p style="font-weight: bold; cursor: pointer;" (click)="logInRegister(false, 1)">¿Aún no tienes cuenta?
+                    Registrate aquí.</p>
+                <p style="font-weight: bold; cursor: pointer;" (click)="logInRegister(false, 2)">Recuperar contraseña
+                </p>
+            </form>
+        </div>
+        <div id="register" *ngIf="!logIn && !recoverPwd">
+            <h3>Registrate aquí</h3>
+            <form [formGroup]="myFormRegister" novalidate>
+                <div class="input-group mb-3">
+                    <input formControlName="Name" type="text" class="form-control" placeholder="Ingresa tu nombre">
+
+                </div>
+                <!-- VALIDACIONES NOMBRE -->
+                <div class="mb-3" *ngIf="myFormRegister.get('Name').errors && myFormRegister.get('Name').dirty">
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Name').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Name').errors">
+                        *Mínimo 5 caracteres y máximo 100 caracteres
+                    </span>
+                </div>
+                <!-- VALIDACIONES NOMBRE -->
+
+                <div class="input-group mb-3">
+                    <input type="email" formControlName="Email" class="form-control" placeholder="Ingresa tu email">
+
+                </div>
+                <!-- VALIDACIONES CORREO -->
+                <div class="mb-3" *ngIf="myFormRegister.get('Email').errors && myFormRegister.get('Email').dirty">
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Email').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Email').hasError('invalidEmail')">
+                        *Formato incorrecto
+                    </span>
+                </div>
+                <!-- VALIDACIONES CORREO -->
+
+                <div class="input-group mb-3">
+                    <input type="number" class="form-control" placeholder="Ingresa tu teléfono"
+                        formControlName="PhoneNumber">
+                </div>
+                <!-- VALIDACIONES TELEFONO -->
+                <div class="mb-3"
+                    *ngIf="myFormRegister.get('PhoneNumber').errors && myFormRegister.get('PhoneNumber').dirty">
+                    <span class="spanAlert" *ngIf="myFormRegister.get('PhoneNumber').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormRegister.get('PhoneNumber').errors">
+                        *Mínimo 8 caracteres y máximo 10 caracteres
+                    </span>
+                </div>
+                <!-- VALIDACIONES TELEFONO -->
+
+                <div class="input-group mb-3">
+                    <input type="password" class="form-control" placeholder="Ingresa tu contraseña"
+                        formControlName="Password">
+                </div>
+                <!-- VALIDACIONES CONTRASEÑA -->
+                <div class="mb-3" *ngIf="myFormRegister.get('Password').errors && myFormRegister.get('Password').dirty">
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Password').hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="myFormRegister.get('Password').errors">
+                        *Mínimo 5 caracteres y máximo 20 caracteres
+                    </span>
+                </div>
+                <!-- VALIDACIONES CONTRASEÑA -->
+                <p style="font-weight: bold; cursor: pointer;" (click)="logInRegister(true, 1)">¿Ya tienes cuenta?
+                    Inicia
+                    sesión.</p>
+            </form>
+
+        </div>
+        <div id="recover" *ngIf="recoverPwd">
+            <h3>Recupera tu contraseña</h3>
+            <h4>Se enviará un correo con un código para poder cambiar tu contraseña.</h4>
+
+            <form [formGroup]="forgotPwdForm" novalidate>
+
+                <!-- EMAIL -->
+                <div class="input-group mb-3">
+                    <input type="email" formControlName="email" class="form-control" placeholder="Ingresa tu correo">
+                </div>
+                <div class="mb-3" *ngIf="forgotPwdForm.get('email')?.invalid && forgotPwdForm.get('email')?.touched">
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('email')?.hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('email')?.hasError('pattern')">
+                        *Formato incorrecto
+                    </span>
+                </div>
+
+                <!-- CONTRASEÑA ANTERIOR -->
+                <div class="input-group mb-3">
+                    <input type="password" formControlName="oldPwd" class="form-control"
+                        placeholder="Ingresa tu contraseña nueva">
+                </div>
+                <div class="mb-3" *ngIf="forgotPwdForm.get('oldPwd')?.invalid && forgotPwdForm.get('oldPwd')?.touched">
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('oldPwd')?.hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('oldPwd')?.hasError('minlength')">
+                        *Mínimo 5 caracteres
+                    </span>
+                </div>
+
+                <!-- NUEVA CONTRASEÑA -->
+                <div class="input-group mb-3">
+                    <input type="password" formControlName="newPwd" class="form-control"
+                        placeholder="Repite tu nueva contraseña">
+                </div>
+                <div class="mb-3" *ngIf="forgotPwdForm.get('newPwd')?.invalid && forgotPwdForm.get('newPwd')?.touched">
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('newPwd')?.hasError('required')">
+                        *Campo obligatorio
+                    </span>
+                    <span class="spanAlert" *ngIf="forgotPwdForm.get('newPwd')?.hasError('minlength')">
+                        *Mínimo 5 caracteres
+                    </span>
+                </div>
+
+                <!-- VALIDACIÓN CONTRASEÑAS IGUALES -->
+                <div class="mb-3"
+                    *ngIf="forgotPwdForm.errors?.passwordMismatch && forgotPwdForm.get('newPwd')?.touched">
+                    <span class="spanAlert">
+                        *Las contraseñas no coinciden
+                    </span>
+                </div>
+
+                <p style="font-weight: bold; cursor: pointer;" (click)="logInRegister(false, 1)">
+                    ¿Aún no tienes cuenta? Regístrate aquí.
+                </p>
+            </form>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-danger" (click)="closeModal()">No, gracias.</button>
+        <button class="btn btn-primary" (click)="loginUser()" *ngIf="logIn && !recoverPwd"
+            [disabled]="myFormLogin.invalid">Iniciar
+            sesión</button>
+        <button class="btn btn-primary" (click)="createUser()" *ngIf="!logIn && !recoverPwd"
+            [disabled]="myFormRegister.invalid">Registrarme</button>
+        <button class="btn btn-primary" (click)="recoveryPwd()" *ngIf="recoverPwd"
+            [disabled]="forgotPwdForm.invalid">Recuperar contraseña</button>
+    </div>
+</ng-template>
+
+<!-- MODAL DE VERIFICACION -->
+<ng-template #modalCode let-c="close" let-d="dismiss">
+    <div class="modal-body">
+
+        <h2 class="titleModal">Ingresa el código que hemos enviado a tu email.</h2>
+        <form class="form-horizontal text-center">
+            <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="{length:6}"></ng-otp-input>
+        </form>
+        <br>
+        <br>
+        <div class=" text-center">
+
+            <button class="btn btn-success w-md btn-rounded" type="button" style="margin-left: 5px;"
+                (click)="verifyCode();">
+                <i class="bx bx-check"></i>
+                Verificar código
+            </button>
+        </div>
+    </div>
+</ng-template>
+
+<ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px' }"></ngx-loading>

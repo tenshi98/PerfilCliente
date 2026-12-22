@@ -1,0 +1,27 @@
+# Dependencias
+/node_modules
+
+# Salida de compilación (no versionar; contiene artefactos generados)
+/dist
+/tmp
+/out-tsc
+
+# Caché de Angular
+/.angular
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Pruebas / cobertura
+/coverage
+
+# Logs
+npm-debug.log
+yarn-error.log

@@ -1,0 +1,437 @@
+.restaurant {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.restaurant img {
+  width: 50px;
+  height: 50px;
+  max-width: 50px;
+  max-height: 50px;
+  cursor: pointer;
+}
+
+.restaurant .mainTitle {
+  font-weight: bold;
+}
+
+.restaurant .subTitle {
+  font-size: 12px;
+}
+
+.menuTitle {
+  background-color: #f23064;
+  border-radius: 3px;
+  border-bottom: 1px solid #ededed;
+}
+
+.menuTitle h5 {
+  text-align: center;
+  color: #fff;
+  padding: 5px 15px;
+  font: 20px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+
+.fixedIcons {
+  position: fixed;
+  top: 0;
+}
+
+drag-scroll {
+  height: 11vh;
+  width: 100%;
+}
+
+drag-scroll img {
+  height: 25px;
+  width: 40px;
+  padding: 0 10px;
+  margin-top: 5px;
+}
+
+.item {
+  width: 15%;
+  margin-top: 10px;
+  text-align: center;
+  font: 1.1rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.section {
+  border: 1px solid #ededed;
+}
+
+.section h5 {
+  color: #fff;
+  font: 20px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: center;
+  padding: 5px 0;
+}
+
+.dishes {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.dishes .product {
+  margin: 10px;
+  border-radius: 3px;
+  border: 1px solid #ededed;
+  padding: 0;
+  box-shadow: 0px 4px 9px -1px rgba(0, 0, 0, 0.87);
+  height: auto;
+  width: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.dishes .product .dishDetail,
+.dishes .product .product-detail,
+.dishes .product .dishMessageDetail,
+.dishes .product .product-detailMessage {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  cursor: pointer;
+  width: 100%;
+}
+
+.dishes .product .dishDetail .container-img,
+.dishes .product .dishMessageDetail .container-img {
+  width: 50%;
+}
+
+.dishes .product .dishDetail .container-img .img,
+.dishes .product .dishMessageDetail .container-img .img {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.dishes .product .product-detail,
+.dishes .product .product-detailMessage {
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  cursor: pointer;
+  width: 50%;
+}
+
+.dishes .product .product-detail .details {
+  width: 90%;
+}
+
+.dishes .product .product-detail .actions {
+  width: 10%;
+}
+
+.dishes .product .product-detail .actions img {
+  width: 140%;
+}
+
+.dishes .product .product-title,
+.dishes .product .product-desc,
+.dishes .product .product-price {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.dishes .product .product-title {
+  font-size: 15.3px;
+  font-weight: bold;
+}
+
+.dishes .product .product-desc {
+  font-size: 14px;
+}
+
+.dishes .product .product-price {
+  font-size: 18px;
+  color: #c51c23;
+}
+
+.dishes .product .product-icon {
+  font-size: 20px;
+  margin-top: 5px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.dishes .product .product-icon-liked {
+  color: red;
+}
+
+.dishes .product .cart{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.dishes .product .cart button{
+  width: auto;
+  border-radius: 10px;
+  background-color: #f23064;
+  color: white;
+}
+
+.boxMessage {
+  height: 28vh !important;
+  background-color: red;
+}
+
+.notAvailable {
+  color: #ded2d2!important;
+}
+
+.selectedFilter {
+  background-color: #0d6efd;
+  color: white !important;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+mat-slider {
+  width: 94%;
+}
+
+select {
+  touch-action: manipulation;
+}
+
+@media (min-width: 768px) {
+  .dishes .product {
+    width: 47%;
+  }
+
+  .dishes .product .product-detail .actions img {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dishes .product {
+    width: 30%;
+  }
+
+  .dishes .product .product-detail .actions img {
+    width: 100%;
+  }
+}
+
+.scroll-to-top-btn{
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  background-color: #f23064 !important;
+  color: white !important;
+}
+.scroll-to-top-btn-menu {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  background-color: #f23064 !important;
+  color: white !important;
+}
+.scroll-to-top-btn-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #f23064 !important;
+  color: white !important;
+}
+.mpFilter {
+  margin: 5px 0;
+  padding: 10px 0;
+}
+
+.texto-animado {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+  animation: escribir 2s steps(40, end) forwards;
+}
+
+@keyframes escribir {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: calc(100% + 2px);
+  }
+}
+
+.puntos {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Chat Styles */
+.chat-container {
+  width: 300px;
+  height: 400px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  transition: transform 0.3s ease;
+  transform: translateY(100%);
+  font-size: 18px;
+}
+
+.chat-container.open {
+  transform: translateY(0);
+}
+
+.chat-header {
+  background-color: #f23064;
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.toggle-button {
+  border: none;
+  background-color: transparent;
+  color: white;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  max-width: 70%;
+}
+
+.server {
+  align-self: flex-start;
+  background-color: #f5f5f5;
+  color: #000;
+}
+
+.user {
+  align-self: flex-end;
+  background-color: #007bff;
+  color: #fff;
+}
+
+.chat-input {
+  padding: 10px;
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 5px;
+  margin-right: 5px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background-color: #0056b3;
+}
+
+/* Estilos para el botón flotante */
+.floating-chat-button {
+  position: fixed;
+  bottom: 26px;
+  right: 20px;
+  transition: transform 0.3s ease;
+  transform: translateY(0);
+}
+
+.floating-chat-button.open {
+  transform: translateY(-100%);
+}
+
+.floating-chat-button .toggle-button {
+  background-color: #f23064;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.floating-chat-button .toggle-button:hover {
+  background-color: #d4194b;
+}
+
+.dropdown-menu {
+  z-index: 1000; /* Ajusta el valor según sea necesario */
+}
+
+
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+  background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  text-align: center;
+  pointer-events: none; /* Deja pasar clicks si se necesita */
+}

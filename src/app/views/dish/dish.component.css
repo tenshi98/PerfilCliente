@@ -1,0 +1,89 @@
+.restaurant{
+    text-align: center;
+    margin-top: 15px  ;
+}
+
+.restaurant img{
+    width: 50%;
+}
+
+.restaurant .mainTitle{
+    font-weight: bold;
+}
+
+.restaurant .subTitle{
+    font-size: 12px;
+}
+
+/* DESIGN DETAIL */
+.product-icon-liked{
+    color: red;
+ }
+ 
+ 
+ .slick-prev:before,
+ .slick-next:before {
+    display:none;
+ }
+ 
+ 
+ 
+ 
+ .img{
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 35vh;
+    overflow: hidden;
+    text-align: center;
+    box-sizing: border-box;
+ }
+ 
+ 
+ .carousel{
+    margin-top: 15px;
+ }
+ 
+ 
+
+ .slick-slider{
+    touch-action: auto!important;
+ }
+ 
+ 
+.inner{
+   text-align: center;
+}
+
+.price{
+   color: #ff6565;
+   font-size: 20px;
+}
+
+.backButton{
+   position: fixed;
+   bottom: 1px;
+   right: 10px;
+   border: 1px solid white;
+   background: #f23064;
+   outline: none;
+   border-radius: 50%;
+   color: white;
+   height: 40px;
+   width: 40px;
+}
+
+
+.slick-slider{
+   touch-action: auto!important;
+}
+
+.likedImg{
+   width: 90%;
+}
+
+@media (min-width: 426px) {
+   .likedImg{
+       width: 50%;
+   }
+}

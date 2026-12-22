@@ -1,0 +1,145 @@
+<!-- MENU -->
+
+<!-- MENU -->
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-8 restaurant">
+            <img src="{{ restaurant.Logo }}" alt="">
+            <p class="mainTitle">{{ restaurant.NombreComercio }}</p>
+        </div>
+        <div class="col-12" >
+            <div class="alert alert-secondary" role="alert">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item" [routerLink]="['/']">Home</li>
+                        <li class="breadcrumb-item" (click)="goBackMenu()">{{ restaurant.NombreComercio }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">Platos</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div style="background: white; border: 1px solid #cacaca; border-radius: 5px;" id="container-images" >
+                <ngx-slick-carousel #slickModal="slick-carousel" class="carousel" (afterChange)="afterChange($event)"
+                    [config]="slideConfig" style="padding: 0 10px;">
+                    <div ngxSlickItem *ngFor="let item of dishes; let index = index" class="slide">
+                        <div class="box_style_2 dish">
+                            <div class="elements" style="display: flex; flex-direction: row;">
+                                <div class="general" style="width: 90%;">
+                                    <h2 class="inner">{{item.Nombre}}</h2>
+                                    <div class="img" [ngStyle]="getBackgroundStyle(item.Foto)"></div>
+                                </div>
+                                <div class="info" style="width: 10%;">
+                                    <img *ngIf="!item.Liked" src="./assets/img/heart.png" (click)="setLike(item)" class="likedImg">
+                                    <img *ngIf="item.Liked" src="./assets/img/heartLiked.png" (click)="setLike(item)" class="likedImg">
+                                </div>
+                            </div>
+
+
+
+
+                            <p>
+                                {{item.Descripcion}}
+                            </p>
+                            <p class="price">{{item.Precio | currency:'USD'}}</p>
+                            <div id="summary_review">
+                                <div id="general_rating">
+                                    Cualidades Funcionales
+
+
+                                </div>
+                                <div class="row" id="rating_summary">
+                                    <div class="col-md-12">
+                                        <table class="table table-dark table-striped" style="font-size: 11px;">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Cualidad</th>
+                                                    <th scope="col">Unidad</th>
+                                                    <th scope="col">Valor</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let cualidad of item.descCualidades">
+                                                    <td>{{ cualidad.Nombre }}</td>
+                                                    <td>{{ cualidad.Desc | replaceNo  }}</td>
+                                                    <td>{{ cualidad.Valor }}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+                                </div><!-- End row -->
+
+                            </div><!-- End summary_review -->
+
+
+                        </div>
+                    </div>
+                </ngx-slick-carousel>
+            </div>
+        </div>
+        <button class="backButton" (click)="goBackMenu()">
+            <img src="./assets/img/left-arrow.png" alt="">
+        </button>
+    </div>
+</div>
+
+
+<!-- MODAL RESTAURANTE -->
+<ng-template #modalRestaurant let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">{{restaurant.NombreComercio}}</h5>
+    </div>
+    <div class="modal-body" style="text-align: center;">
+        <img width="100%" src="{{restaurant.Logo}}" alt="">
+        <p><span style="font-weight: bold;">Marca Comercial</span>: {{restaurant.MarcaComercial}}</p>
+        <p><span style="font-weight: bold;">Dirección</span>: {{restaurant.Direcion}}</p>
+        <p><span style="font-weight: bold;">Correo</span>: {{restaurant.Correo}}</p>
+        <p><span style="font-weight: bold;">Rut</span>: {{restaurant.NumeroVAT}}</p>
+        <div class="row">
+            <p><span style="font-weight: bold;">Oferta Comercial</span></p>
+            <div class="col-md-12">
+
+
+                <span *ngFor="let item of restaurant.Oferta" class="badge badge-info"
+                    style="margin: 3px;">{{item.elementName}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="modal.close('')">Ok</button>
+    </div>
+</ng-template>
+<!-- MODAL PERFIL -->
+<!-- Modal -->
+<ng-template #modalProfile let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Mi Perfil</h5>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label for="exampleInputEmail1">Idioma</label>
+            <select name="" id="" class="form-control">
+                <option value="esp">Español</option>
+                <option value="in">Inglés</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="exampleInputEmail1">Tipo de moneda</label>
+            <select name="" id="" class="form-control" >
+                <option value="mxn">Pesos Mexicanos</option>
+                <option value="usd">Dolares</option>
+                <option value="chl">Pesos Chilenos</option>
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close('')">Cerrar</button>
+        <button type="button" class="btn btn-primary" (click)="modal.close('')">Guardar cambios</button>
+    </div>
+</ng-template>
